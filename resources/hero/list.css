@@ -1,0 +1,14 @@
+/* hero list — 6 列（继承 common 网格）；名字区 padding 须在本文件以覆盖 .rarity-* .text */
+
+.yo-catalog-card--hero .yo-catalog-media {
+  height: 118px;
+}
+
+.yo-catalog-card--hero .yo-catalog-media img {
+  max-height: 118px;
+}
+
+.yo-catalog-card--hero .yo-catalog-name.text {
+  padding-top: 10px;
+  padding-bottom: 4px;
+}

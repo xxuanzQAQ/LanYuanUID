@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>LanYuanUID</title>
+    <link rel="stylesheet" type="text/css" href="{{ RES }}/common/index.css" />
+    {% block css %}{% endblock %}
+</head>
+
+<body class="yo-theme-light">
+    {% if BG %}<div class="background" style="background-image: url({{ BG }})"></div>{% endif %}
+    {% block main %}{% endblock %}
+    <div class="copyright">{{ COPYRIGHT|safe }}</div>
+</body>
+
+</html>

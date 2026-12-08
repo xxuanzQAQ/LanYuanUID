@@ -1,0 +1,119 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/gacha/card.css" />{% endblock %}
+{% block main %}
+<div class="gacha-page">
+    <header class="gb">
+        {% if banner.splash %}<div class="gb-art" style="background-image: url('{{ banner.splash }}')"></div>{% endif %}
+        <div class="gb-veil"></div>
+        {% if banner.emblem %}<div class="gb-crest" style="background-image: url('{{ banner.emblem }}')"></div>{% endif %}
+        <div class="gb-inner">
+            <div class="gb-top">
+                <img class="gb-logo" src="{{ AP }}/ui/logo.png" alt="" />
+                <div class="gb-badge">{{ badge }}</div>
+            </div>
+            <div class="gb-title">
+                <h1>抽卡记录</h1>
+                <span class="en">Gacha Record</span>
+                <span class="rule"></span>
+            </div>
+            <div class="gb-id">
+                <span class="gb-name">{{ player.name }}</span>
+                <span class="gb-lv">Lv.{{ player.level }}</span>
+                <span class="gb-uid">UID {{ player.uid }} · 区服 {{ player.zone }} · {{ subtitle }}</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="gstats">
+        <div class="gs">
+            <span class="gs-label">总抽数</span>
+            <span class="gs-val">{{ stats.pulls }}<i>抽</i></span>
+        </div>
+        <div class="gs gs-gold">
+            <span class="gs-label">五星</span>
+            <span class="gs-val gold">{{ stats.ssr }}<i>个</i></span>
+        </div>
+        <div class="gs gs-violet">
+            <span class="gs-label">四星</span>
+            <span class="gs-val violet">{{ stats.sr }}<i>个</i></span>
+        </div>
+        <div class="gs">
+            <span class="gs-label">平均出金</span>
+            <span class="gs-val">{% if stats.ssrCost %}{{ stats.ssrCost }}<i>抽</i>{% else %}—{% endif %}</span>
+        </div>
+    </section>
+
+    {% if pools %}
+    <section class="gsec">
+        <div class="gsec-h"><span class="tick"></span><b>卡池统计</b><span class="en">Pools</span><span class="extra">共 {{ pools|length }} 个卡池</span></div>
+        <div class="gsec-body">
+            {% for p in pools %}
+            <div class="prow">
+                <div class="prow-name">{{ p.name }}</div>
+                <div class="prow-bar"><i style="width: {{ p.rateWidth }}%"></i></div>
+                <div class="prow-nums">
+                    <b>{{ p.pulls }}</b>抽
+                    <span class="chip gold">金 {{ p.ssr }}</span>
+                    <span class="chip violet">紫 {{ p.sr }}</span>
+                    {% if p.ssrCost %}<span class="chip plain">{{ p.ssrCost }} 抽/金</span>{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if golds %}
+    <section class="gsec">
+        <div class="gsec-h"><span class="tick gold"></span><b>五星记录</b><span class="en">Legendary</span><span class="extra">最近 {{ golds|length }} 个 · 数字是第几抽出</span></div>
+        <div class="ggrid">
+            {% for g in golds %}
+            <div class="gcard">
+                <div class="gcard-art">
+                    {% if g.art %}<img src="{{ UI }}/{{ g.art }}" alt="" />{% else %}<span class="fb">{{ g.initial }}</span>{% endif %}
+                </div>
+                <div class="gcard-pity {{ g.hot }}">{{ g.pity }}<i>抽</i></div>
+                {% if g.isNew %}<div class="gcard-new">NEW</div>{% endif %}
+                {% if g.element.icon %}<div class="gcard-elem"><img src="{{ g.element.icon }}" alt="" /></div>{% endif %}
+                <div class="gcard-foot">
+                    <span class="gcard-name">{{ g.name }}</span>
+                    <span class="gcard-meta">{{ g.pool }} · {{ g.time }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if records %}
+    <section class="gsec">
+        <div class="gsec-h"><span class="tick violet"></span><b>最近抽卡</b><span class="en">Recent</span><span class="extra">共 {{ records|length }} 条记录</span></div>
+        <div class="gsec-body">
+            {% for rec in records %}
+            <div class="rrow">
+                <div class="rrow-time">
+                    <b>{{ rec.time }}</b>
+                    <span>{{ rec.pool }} · {{ rec.count }} 抽</span>
+                </div>
+                <div class="rrow-drops">
+                    {% for d in rec.drops %}
+                    <div class="drop r{{ d.rarityClass }}{% if d.stars >= 5 %} drop-gold{% endif %}">
+                        {% if d.bust %}<img src="{{ UI }}/{{ d.bust }}" alt="" />
+                        {% elif d.icon %}<img src="{{ UI }}/{{ d.icon }}" alt="" />
+                        {% else %}<span class="drop-fb">{{ d.initial }}</span>{% endif %}
+                        {% if d.isNew %}<i class="drop-new">新</i>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <footer class="gfoot">
+        <span class="left"><img class="ft-logo" src="{{ AP }}/ui/logo.png" alt="" />LanYuanUID · 立绘与图标来自蓝色星原官网 · 抽卡数据来自官方 Gate</span>
+        <span>{{ updated }}</span>
+    </footer>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/item/list.css" />{% endblock %}
+{% block main %}
+<div class="head">
+    <div class="title">物品图鉴 <span class="label">共{{ length }}个</span>{% if total_pages > 1 %} <span class="label">第{{ page }}/{{ total_pages }}页</span>{% endif %}</div>
+</div>
+<div class="nav">
+    <div class="item">发送 <mark>{{ PREFIX }}物品名图鉴</mark> 查看详情</div>
+    {% if next_page %}<div class="item">发送 <mark>{{ PREFIX }}物品图鉴{{ next_page }}</mark> 查看下一页</div>{% endif %}
+    {% if prev_page %}<div class="item">发送 <mark>{{ PREFIX }}物品图鉴{{ prev_page }}</mark> 查看上一页</div>{% endif %}
+</div>
+<div class="main">
+<div class="yo-catalog-grid">
+    {% for item in items %}
+    <div class="yo-catalog-card yo-catalog-card--item rarity-{{ item.rarityClass }}">
+        <div class="yo-catalog-media">
+            <img src="{{ UI }}/{{ item.image }}" alt="{{ item.name }}">
+        </div>
+        <div class="rarity">
+            <img src="{{ RES }}/common/rarity/rarity-{{ item.rarityClass }}.png">
+        </div>
+        <div class="yo-catalog-name text">{{ item.name }}</div>
+        <div class="yo-catalog-meta">{{ item.typeName }}</div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

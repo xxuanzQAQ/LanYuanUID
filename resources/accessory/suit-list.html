@@ -1,0 +1,63 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/accessory/suit-list.css" />{% endblock %}
+{% block main %}
+<div class="suit-atlas">
+    <div class="head">
+        <div class="title">套装图鉴 <span class="label">共{{ suits|length }}套</span></div>
+    </div>
+    <div class="nav">
+        <div class="item">发送 <mark>{{ PREFIX }}装备图鉴</mark> 查看全部装备</div>
+        <div class="item">发送 <mark>{{ PREFIX }}装备名图鉴</mark> 查看单件装备详情</div>
+    </div>
+    {% for suit in suits %}
+    <div class="suit-item main">
+        <div class="yo-atlas-head suit-item-head">
+            <div class="yo-atlas-portrait suit-cover">
+                {% if suit.coverImage %}
+                <img class="suit-cover-img" src="{{ UI }}/{{ suit.coverImage }}" alt="{{ suit.name }}">
+                {% endif %}
+            </div>
+            <div class="suit-base">
+                <div class="suit-name">{{ suit.name }}</div>
+                {% if suit.relatedPet %}<div class="suit-related-pet">相关奇波：{{ suit.relatedPet }}</div>{% endif %}
+                <div class="suit-effects">
+                    {% if suit.effect2 %}
+                    <div class="suit-effect-row">
+                        <span class="suit-effect-tag">2件套</span>
+                        <span class="suit-effect-text">{{ suit.effect2 }}</span>
+                    </div>
+                    {% endif %}
+                    {% if suit.effect4 %}
+                    <div class="suit-effect-row">
+                        <span class="suit-effect-tag">4件套</span>
+                        <span class="suit-effect-text">{{ suit.effect4 }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% if suit.tiers %}
+        <div class="suit-tiers">
+            <div class="suit-pieces-title">套装等级（{{ suit.tierCount }}档 · 共{{ suit.pieceCount }}件）</div>
+            {% for tier in suit.tiers %}
+            <div class="suit-tier">
+                <div class="suit-tier-head">
+                    <span class="suit-tier-label">{{ tier.label }}</span>
+                    <span class="suit-tier-rarity">{{ tier.rarityText }}</span>
+                </div>
+                <div class="suit-piece-list">
+                    {% for piece in tier.pieces %}
+                    <div class="suit-piece">
+                        <img class="suit-piece-icon" src="{{ UI }}/{{ piece.image }}" alt="{{ piece.name }}">
+                        <div class="suit-piece-name">{{ piece.name }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

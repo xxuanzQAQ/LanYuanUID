@@ -1,0 +1,52 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/gacha/card.css" />{% endblock %}
+{% block main %}
+<div class="gacha-page">
+    <header class="gb">
+        {% if banner.splash %}<div class="gb-art" style="background-image: url('{{ banner.splash }}')"></div>{% endif %}
+        <div class="gb-veil"></div>
+        {% if banner.emblem %}<div class="gb-crest" style="background-image: url('{{ banner.emblem }}')"></div>{% endif %}
+        <div class="gb-inner">
+            <div class="gb-top">
+                <img class="gb-logo" src="{{ AP }}/ui/logo.png" alt="" />
+                <div class="gb-badge">按平均出金排序</div>
+            </div>
+            <div class="gb-title">
+                <h1>欧非排行</h1>
+                <span class="en">Luck Ranking</span>
+                <span class="rule"></span>
+            </div>
+            <div class="gb-id">
+                <span class="gb-name">{{ scope }}欧非榜</span>
+                <span class="gb-uid">{{ subtitle }}</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="gsec">
+        <div class="gsec-h"><span class="tick gold"></span><b>排名</b><span class="en">Ranking</span><span class="extra">出金所需抽数越少越欧</span></div>
+        <div class="gsec-body">
+            {% if rows %}
+            {% for r in rows %}
+            <div class="rank-row {% if r.rank <= 3 %}top{{ r.rank }}{% endif %}">
+                <div class="rank-no">{{ r.rank }}</div>
+                <div class="rank-name">
+                    {{ r.name }}
+                    <div class="rank-sub">UID {{ r.uid }} · {{ r.pulls }} 抽 · 金 {{ r.ssr }} · 紫 {{ r.sr }}</div>
+                </div>
+                <div class="rank-num">{{ r.ssrCost }}</div>
+                <div class="rank-feel {{ r.feelClass }}">{{ r.feel }}</div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty">这个范围还没有人同步过抽卡记录喵～</div>
+            {% endif %}
+        </div>
+    </section>
+
+    <footer class="gfoot">
+        <span class="left"><img class="ft-logo" src="{{ AP }}/ui/logo.png" alt="" />LanYuanUID · 立绘与图标来自蓝色星原官网 · 数据来自官方 Gate</span>
+        <span>{{ updated }}</span>
+    </footer>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/spirit/atlas.css" />{% endblock %}
+{% block main %}
+<div class="spirit-atlas">
+    <div class="yo-atlas-head spirit-head">
+        <div class="yo-atlas-portrait spirit-portrait">
+            <img class="spirit-portrait-img" src="{{ UI }}/{{ spirit.portraitIcon or spirit.image2 or spirit.image }}" alt="{{ spirit.name }}"
+                onerror="this.onerror=null; this.src='{{ UI }}/{{ spirit.image or spirit.image2 }}';">
+        </div>
+        <div class="spirit-base">
+            <div class="spirit-identity">
+                <div class="spirit-name">{{ spirit.name }}</div>
+            </div>
+            <div class="spirit-badges">
+                <img class="spirit-rarity-img" src="{{ RES }}/common/rarity/rarity-{{ spirit.rarityClass }}.png" alt="{{ spirit.rarity }}">
+                {% if spirit.professionData and spirit.professionData.icon %}
+                <img class="spirit-profession-img" src="{{ UI }}/{{ spirit.professionData.icon[0] }}" alt="{{ spirit.profession }}">
+                {% endif %}
+                {% if spirit.relatedHero %}<span class="spirit-related">相关角色：{{ spirit.relatedHero }}</span>{% endif %}
+            </div>
+            {% if spirit.attrs %}
+            <div class="spirit-attrs-box">
+                <div class="spirit-section-head">
+                    <span>属性加成</span>
+                    <span class="spirit-level-tag">Lv.1/Lv.80</span>
+                </div>
+                <table class="spirit-meta">
+                    {% for attr in spirit.attrs %}
+                    <tr>
+                        <th>{{ attr.name }}</th>
+                        <td>{{ attr.lv1 }}{% if attr.lv80 %}/{{ attr.lv80 }}{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% endif %}
+            {% if spirit.desc %}<div class="spirit-desc">{{ spirit.desc }}</div>{% endif %}
+        </div>
+    </div>
+
+    {% if spirit.skillDesc %}
+    <div class="spirit-skill-block main">
+        {% if spirit.professionData and spirit.professionData.icon %}
+        <div class="spirit-skill-condition">
+            <span>以下效果对</span>
+            <img class="spirit-skill-profession" src="{{ UI }}/{{ spirit.professionData.icon[0] }}" alt="{{ spirit.profession }}">
+            <span class="spirit-skill-profession-name">[{{ spirit.profession }}]</span>
+            <span>角色生效</span>
+        </div>
+        {% endif %}
+        <div class="spirit-skill-desc">{{ spirit.skillDesc }}</div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

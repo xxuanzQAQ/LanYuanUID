@@ -1,0 +1,99 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/accessory/atlas.css" />{% endblock %}
+{% block main %}
+<div class="accessory-atlas">
+    <div class="accessory-atlas-body">
+        <aside class="accessory-aside">
+            <div class="accessory-card rarity-{{ acc.rarityClass }}">
+                <img class="accessory-card-bg" src="{{ UI }}/tex_bag_rarity_tips_bg_{{ acc.rarityClass }}.png" alt="">
+                <div class="accessory-card-inner">
+                    <div class="accessory-card-top">
+                        <div class="accessory-card-icon">
+                            <img src="{{ UI }}/{{ acc.image }}" alt="{{ acc.name }}">
+                        </div>
+                        <div class="accessory-name">{{ acc.name }}+{{ acc.maxEnhance }}</div>
+                        <img class="accessory-rarity-img" src="{{ RES }}/common/rarity/rarity-{{ acc.rarityClass }}.png" alt="{{ acc.rarityText }}">
+                        <div class="accessory-meta">{{ acc.typeName }}</div>
+                    </div>
+                    {% if acc.mainAttrs %}
+                    <div class="accessory-card-section">
+                        {% for attr in acc.mainAttrs %}
+                        <div class="accessory-main-attr">
+                            <span class="accessory-attr-name">{{ attr.name }}</span>
+                            <span class="accessory-attr-value">+{{ attr.value }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% if acc.subAttrs %}
+                    <div class="accessory-card-section accessory-card-sub">
+                        {% for attr in acc.subAttrs %}
+                        <div class="accessory-sub-attr">
+                            <span class="accessory-sub-enhance">{% if attr.enhanceLabel %}{{ attr.enhanceLabel }}{% endif %}</span>
+                            <span class="accessory-attr-name">{{ attr.name }}</span>
+                            <span class="accessory-attr-value">+{{ attr.value }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% if acc.suitName %}
+                    <div class="accessory-card-suit">
+                        <div class="accessory-suit-name">{{ acc.suitName }}</div>
+                        {% if acc.effect2 %}<div class="accessory-suit-line"><span class="accessory-suit-tag">2件套</span>{{ acc.effect2 }}</div>{% endif %}
+                        {% if acc.effect4 %}<div class="accessory-suit-line"><span class="accessory-suit-tag">4件套</span>{{ acc.effect4 }}</div>{% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </aside>
+
+        <div class="accessory-detail">
+            {% if acc.relatedPet %}
+            <div class="accessory-extra main">
+                <div class="accessory-extra-title">相关奇波</div>
+                <div class="accessory-pet-row">
+                    {% if acc.relatedPetIcon %}<img class="accessory-pet-icon" src="{{ UI }}/{{ acc.relatedPetIcon }}" alt="{{ acc.relatedPetName }}">{% endif %}
+                    <span class="accessory-pet-name">{{ acc.relatedPetName or acc.relatedPet }}</span>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if acc.desc %}
+            <div class="accessory-extra main">
+                <div class="accessory-extra-title">描述</div>
+                <div class="accessory-extra-text">{{ acc.desc }}</div>
+            </div>
+            {% endif %}
+
+            {% if acc.source %}
+            <div class="accessory-extra main">
+                <div class="accessory-extra-title">获取方式</div>
+                <div class="accessory-extra-text">{{ acc.source }}</div>
+            </div>
+            {% endif %}
+
+            {% if acc.suitTiers %}
+            <div class="accessory-tier-block main">
+                <div class="accessory-block-title">套装装备</div>
+                {% for tier in acc.suitTiers %}
+                <div class="accessory-tier-group">
+                    <div class="accessory-tier-head">
+                        <span class="accessory-tier-name">{{ tier.label }}</span>
+                        <span class="accessory-tier-rarity">{{ tier.rarityText }}</span>
+                    </div>
+                    <div class="accessory-tier-pieces">
+                        {% for piece in tier.pieces %}
+                        <div class="accessory-tier-piece">
+                            <img src="{{ UI }}/{{ piece.image }}" alt="{{ piece.name }}">
+                            <span class="accessory-tier-piece-name">{{ piece.name }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,248 @@
+{
+ "roles": {
+  "涂山小玉": {
+   "id": "tushan-xiaoyu",
+   "avatar": "role/tushan-xiaoyu/avatar.webp",
+   "emblem": "role/tushan-xiaoyu/emblem.webp",
+   "splash": "role/tushan-xiaoyu/splash.webp",
+   "elements": [
+    "风",
+    "光"
+   ],
+   "position": "猛攻"
+  },
+  "源千代": {
+   "id": "minamoto-chiyo",
+   "avatar": "role/minamoto-chiyo/avatar.webp",
+   "emblem": "role/minamoto-chiyo/emblem.webp",
+   "splash": "role/minamoto-chiyo/splash.webp",
+   "elements": [
+    "暗"
+   ],
+   "position": "爆发"
+  },
+  "阿比": {
+   "id": "abby",
+   "avatar": "role/abby/avatar.webp",
+   "emblem": "role/abby/emblem.webp",
+   "splash": "role/abby/splash.webp",
+   "elements": [
+    "水",
+    "木"
+   ],
+   "position": "破坏"
+  },
+  "姬瑟贝露": {
+   "id": "cathbelle",
+   "avatar": "role/cathbelle/avatar.webp",
+   "emblem": "role/cathbelle/emblem.webp",
+   "splash": "role/cathbelle/splash.webp",
+   "elements": [
+    "雷",
+    "暗"
+   ],
+   "position": "破坏"
+  },
+  "枫糖": {
+   "id": "maple",
+   "avatar": "role/maple/avatar.webp",
+   "emblem": "role/maple/emblem.webp",
+   "splash": "role/maple/splash.webp",
+   "elements": [
+    "光",
+    "木"
+   ],
+   "position": "增幅"
+  },
+  "忒拉拉": {
+   "id": "terara",
+   "avatar": "role/terara/avatar.webp",
+   "emblem": "role/terara/emblem.webp",
+   "splash": "role/terara/splash.webp",
+   "elements": [
+    "火",
+    "风"
+   ],
+   "position": "猛攻"
+  },
+  "兰香子": {
+   "id": "lan-xiangzi",
+   "avatar": "role/lan-xiangzi/avatar.webp",
+   "emblem": "role/lan-xiangzi/emblem.webp",
+   "splash": "role/lan-xiangzi/splash.webp",
+   "elements": [
+    "冰",
+    "暗"
+   ],
+   "position": "增幅"
+  },
+  "艾妮丝": {
+   "id": "anais",
+   "avatar": "role/anais/avatar.webp",
+   "emblem": "role/anais/emblem.webp",
+   "splash": "role/anais/splash.webp",
+   "elements": [
+    "光",
+    "地"
+   ],
+   "position": "赋予"
+  },
+  "夏儿": {
+   "id": "shalle",
+   "avatar": "role/shalle/avatar.webp",
+   "emblem": "role/shalle/emblem.webp",
+   "splash": "role/shalle/splash.webp",
+   "elements": [
+    "水",
+    "光"
+   ],
+   "position": "爆发"
+  },
+  "芃芃": {
+   "id": "pengpeng",
+   "avatar": "role/pengpeng/avatar.webp",
+   "emblem": "role/pengpeng/emblem.webp",
+   "splash": "role/pengpeng/splash.webp",
+   "elements": [
+    "火",
+    "地"
+   ],
+   "position": "增幅"
+  },
+  "佩佩": {
+   "id": "peipei",
+   "avatar": "role/peipei/avatar.webp",
+   "emblem": "role/peipei/emblem.webp",
+   "splash": "role/peipei/splash.webp",
+   "elements": [
+    "地",
+    "光"
+   ],
+   "position": "爆发"
+  },
+  "米蒂": {
+   "id": "mitty",
+   "avatar": "role/mitty/avatar.webp",
+   "emblem": "role/mitty/emblem.webp",
+   "splash": "role/mitty/splash.webp",
+   "elements": [
+    "雷"
+   ],
+   "position": "增幅"
+  }
+ },
+ "kibos": {
+  "森彩灵蝶": {
+   "id": "phantomfly",
+   "art": "kibo/phantomfly.webp",
+   "detail": "kibo/phantomfly-detail.webp"
+  },
+  "小雪狼": {
+   "id": "snowpup",
+   "art": "kibo/snowpup.webp",
+   "detail": "kibo/snowpup-detail.webp"
+  },
+  "风剪鹰": {
+   "id": "gusthawk",
+   "art": "kibo/gusthawk.webp",
+   "detail": "kibo/gusthawk-detail.webp"
+  },
+  "飞鳐": {
+   "id": "airay",
+   "art": "kibo/airay.webp",
+   "detail": "kibo/airay-detail.webp"
+  },
+  "河狸仔": {
+   "id": "beaver",
+   "art": "kibo/beaver.webp",
+   "detail": "kibo/beaver-detail.webp"
+  },
+  "小芽狐": {
+   "id": "leafox",
+   "art": "kibo/leafox.webp",
+   "detail": "kibo/leafox-detail.webp"
+  },
+  "焰哞哞": {
+   "id": "flamoo",
+   "art": "kibo/flamoo.webp",
+   "detail": "kibo/flamoo-detail.webp"
+  },
+  "跳跳稻草人": {
+   "id": "scareclaw",
+   "art": "kibo/scareclaw.webp",
+   "detail": "kibo/scareclaw-detail.webp"
+  },
+  "摩空球": {
+   "id": "mokoon",
+   "art": "kibo/mokoon.webp",
+   "detail": "kibo/mokoon-detail.webp"
+  },
+  "爆爆鲨": {
+   "id": "puffershark",
+   "art": "kibo/puffershark.webp",
+   "detail": "kibo/puffershark-detail.webp"
+  },
+  "柯瑞夏": {
+   "id": "krisha",
+   "art": "kibo/krisha.webp",
+   "detail": "kibo/krisha-detail.webp"
+  },
+  "咩嗷仔": {
+   "id": "shwoof",
+   "art": "kibo/shwoof.webp",
+   "detail": "kibo/shwoof-detail.webp"
+  },
+  "绒心布里尼": {
+   "id": "downybrinny",
+   "art": "kibo/downybrinny.webp",
+   "detail": "kibo/downybrinny-detail.webp"
+  },
+  "小音浮": {
+   "id": "notepole",
+   "art": "kibo/notepole.webp",
+   "detail": "kibo/notepole-detail.webp"
+  },
+  "布鲁达": {
+   "id": "bluda",
+   "art": "kibo/bluda.webp",
+   "detail": "kibo/bluda-detail.webp"
+  },
+  "浮结鱼": {
+   "id": "floatfish",
+   "art": "kibo/floatfish.webp",
+   "detail": "kibo/floatfish-detail.webp"
+  },
+  "青华幼狐": {
+   "id": "jadefox",
+   "art": "kibo/jadefox.webp",
+   "detail": "kibo/jadefox-detail.webp"
+  },
+  "糖鸟": {
+   "id": "tangtang",
+   "art": "kibo/tangtang.webp",
+   "detail": "kibo/tangtang-detail.webp"
+  }
+ },
+ "elements": {
+  "wind": "icon/element/wind.png",
+  "light": "icon/element/light.png",
+  "dark": "icon/element/dark.png",
+  "water": "icon/element/water.png",
+  "wood": "icon/element/wood.png",
+  "thunder": "icon/element/thunder.png",
+  "fire": "icon/element/fire.png",
+  "ice": "icon/element/ice.png",
+  "earth": "icon/element/earth.png"
+ },
+ "professions": {
+  "assault": "icon/prof/assault.png",
+  "burst": "icon/prof/burst.png",
+  "destroy": "icon/prof/destroy.png",
+  "amplify": "icon/prof/amplify.png",
+  "grant": "icon/prof/grant.png"
+ },
+ "ui": {
+  "kv": "ui/kv.webp",
+  "logo": "ui/logo.png"
+ }
+}

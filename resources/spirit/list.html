@@ -1,0 +1,29 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/spirit/list.css" />{% endblock %}
+{% block main %}
+<div class="head">
+    <div class="title">灵子图鉴 <span class="label">共{{ spirits|length }}个</span></div>
+</div>
+<div class="nav">
+    <div class="item">发送 <mark>{{ PREFIX }}灵子名图鉴</mark> 查看详情</div>
+    <div class="item">发送 <mark>{{ PREFIX }}角色名专武</mark> 查看专武图鉴</div>
+</div>
+<div class="main">
+<div class="yo-catalog-grid">
+    {% for spirit in spirits %}
+    <div class="yo-catalog-card yo-catalog-card--spirit rarity-{{ spirit.rarityClass }}">
+        <div class="yo-catalog-media">
+            <img src="{{ UI }}/{{ spirit.image }}" alt="{{ spirit.name }}"
+                onerror="this.onerror=null; this.src='{{ UI }}/{{ spirit.image2 }}';">
+        </div>
+        <div class="rarity">
+            <img src="{{ RES }}/common/rarity/rarity-{{ spirit.rarityClass }}.png" alt="{{ spirit.rarity }}">
+        </div>
+        <div class="yo-catalog-name text">
+            <span class="yo-catalog-name-fit">{{ spirit.name }}</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

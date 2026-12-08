@@ -1,0 +1,65 @@
+{% extends "common/layout.html" %}
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{{ RES }}/spirit/atlas.css" />
+<link rel="stylesheet" type="text/css" href="{{ RES }}/spirit/hero-spirits.css" />
+{% endblock %}
+{% block main %}
+<div class="spirit-hero-atlas">
+    <div class="spirit-hero-title">
+        <span class="spirit-hero-name">{{ hero_name }}</span>
+        <span class="spirit-hero-label">专属灵子</span>
+        <span class="spirit-hero-count">共 {{ spirits|length }} 个</span>
+    </div>
+    {% for spirit in spirits %}
+    <div class="spirit-hero-item main">
+        <div class="yo-atlas-head spirit-head spirit-hero-item-head">
+            <div class="yo-atlas-portrait spirit-portrait spirit-hero-portrait">
+                <img class="spirit-portrait-img" src="{{ UI }}/{{ spirit.portraitIcon or spirit.image2 or spirit.image }}" alt="{{ spirit.name }}"
+                    onerror="this.onerror=null; this.src='{{ UI }}/{{ spirit.image or spirit.image2 }}';">
+            </div>
+            <div class="spirit-base spirit-hero-base">
+                <div class="spirit-identity">
+                    <div class="spirit-name spirit-hero-item-name">{{ spirit.name }}</div>
+                </div>
+                <div class="spirit-badges">
+                    <img class="spirit-rarity-img" src="{{ RES }}/common/rarity/rarity-{{ spirit.rarityClass }}.png" alt="{{ spirit.rarity }}">
+                    {% if spirit.professionData and spirit.professionData.icon %}
+                    <img class="spirit-profession-img" src="{{ UI }}/{{ spirit.professionData.icon[0] }}" alt="{{ spirit.profession }}">
+                    {% endif %}
+                </div>
+                {% if spirit.attrs %}
+                <div class="spirit-attrs-box">
+                    <div class="spirit-section-head">
+                        <span>属性加成</span>
+                        <span class="spirit-level-tag">Lv.1/Lv.80</span>
+                    </div>
+                    <table class="spirit-meta">
+                        {% for attr in spirit.attrs %}
+                        <tr>
+                            <th>{{ attr.name }}</th>
+                            <td>{{ attr.lv1 }}{% if attr.lv80 %}/{{ attr.lv80 }}{% endif %}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% if spirit.skillDesc %}
+        <div class="spirit-skill-panel spirit-hero-item-skill">
+            {% if spirit.professionData and spirit.professionData.icon %}
+            <div class="spirit-skill-condition">
+                <span>以下效果对</span>
+                <img class="spirit-skill-profession" src="{{ UI }}/{{ spirit.professionData.icon[0] }}" alt="{{ spirit.profession }}">
+                <span class="spirit-skill-profession-name">[{{ spirit.profession }}]</span>
+                <span>角色生效</span>
+            </div>
+            {% endif %}
+            <div class="spirit-skill-desc">{{ spirit.skillDesc }}</div>
+        </div>
+        {% endif %}
+        {% if spirit.desc %}<div class="spirit-flavor-desc">{{ spirit.desc }}</div>{% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

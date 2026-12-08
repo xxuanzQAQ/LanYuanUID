@@ -1,0 +1,18 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/item/atlas.css" />{% endblock %}
+{% block main %}
+<div class="item-atlas main">
+    <div class="yo-atlas-head item-head">
+        <div class="yo-atlas-portrait">
+            <img src="{{ UI }}/{{ item.image }}" width="96" height="96">
+        </div>
+        <div class="yo-atlas-info">
+            <div class="yo-atlas-title">{{ item.name }}</div>
+            <div class="yo-atlas-meta">{{ item.rarityText }} · {{ item.typeName }}</div>
+        </div>
+    </div>
+    {% if item.desc %}<div class="item-block"><div class="yo-section-label">描述</div><div>{{ item.desc }}</div></div>{% endif %}
+    {% if item.effect %}<div class="item-block"><div class="yo-section-label">效果</div><div>{{ item.effect }}</div></div>{% endif %}
+    {% if item.source %}<div class="item-block"><div class="yo-section-label">获取方式</div><div>{{ item.source }}</div></div>{% endif %}
+</div>
+{% endblock %}

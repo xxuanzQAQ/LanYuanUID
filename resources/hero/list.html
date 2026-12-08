@@ -1,0 +1,31 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/hero/list.css" />{% endblock %}
+{% block main %}
+<div class="head">
+    <div class="title">角色图鉴 <span class="label">共{{ heros|length }}个角色</span></div>
+</div>
+<div class="nav">
+    <div class="item">发送 <mark>{{ PREFIX }}寒悠悠图鉴</mark> 查看角色图鉴</div>
+    <div class="item">发送 <mark>{{ PREFIX }}寒悠悠图片列表</mark> 查看角色图片</div>
+</div>
+<div class="main">
+<div class="yo-catalog-grid">
+    {% for hero in heros %}
+    <div class="yo-catalog-card yo-catalog-card--hero rarity-{{ hero.rarityClass or 3 }}">
+        <div class="yo-catalog-media">
+            <img src="{{ UI }}/{{ hero.listIcon }}"
+                onerror="this.onerror=null; this.src='{{ RES }}/common/hero/icon.png';this.style.width='85px';">
+        </div>
+        {% if hero.professionData and hero.professionData.icon %}
+        <img class="yo-catalog-career" src="{{ UI }}/{{ hero.professionData.icon[0] }}"
+            style="background-color:{{ hero.elementData.elementColor }};">
+        {% endif %}
+        <div class="rarity">
+            <img src="{{ RES }}/common/rarity/rarity-{{ hero.rarityClass or 3 }}.png">
+        </div>
+        <div class="yo-catalog-name text">{{ hero.name }}</div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

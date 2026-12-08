@@ -1,0 +1,9 @@
+<div class="hero-skill">
+    <div class="hero-skill-title">
+        {% if skill.icon %}<img class="hero-skill-img" src="{{ UI }}/{{ skill.icon }}">{% endif %}
+        <div class="hero-skill-name" style="color:{{ elem_color }}">{{ skill.name }}</div>
+        <div>lv.10</div>
+    </div>
+    <div>{{ (skill.descHtml or skill.desc)|safe }}</div>
+    {% if skill.special %}<div class="hero-skill-special">「{{ skill.special }}」</div>{% endif %}
+</div>

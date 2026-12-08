@@ -1,0 +1,42 @@
+{
+  "10098": {
+    "id": "10098",
+    "page": "此身为枪",
+    "name": "此身为枪",
+    "rarity": "SR",
+    "rarityStars": 4,
+    "rarityClass": 3,
+    "profession": "爆发",
+    "professionData": null,
+    "attribute": "",
+    "image": "",
+    "image2": "",
+    "version": "",
+    "attrs": [],
+    "desc": "二人的理想终将化作枪锋，开辟道路，一往无前。\n既然如此，我何惜此身？",
+    "skillDesc": "携带者每次施放重击命中敌方后，自身重击伤害提高8.6%，持续4秒。",
+    "maxSkillDesc": "携带者每次施放重击命中敌方后，自身重击伤害提高17.2%，持续4秒。",
+    "relatedHero": "",
+    "portraitIcon": ""
+  },
+  "10123": {
+    "id": "10123",
+    "page": "桃芳春笺",
+    "name": "桃芳春笺",
+    "rarity": "SR",
+    "rarityStars": 4,
+    "rarityClass": 3,
+    "profession": "猛攻",
+    "professionData": null,
+    "attribute": "",
+    "image": "",
+    "image2": "",
+    "version": "",
+    "attrs": [],
+    "desc": "桃红的笺纸随风摇曳。\n少女欲说还休，面颊绯红。\n她想要传递的话语，究竟为何？",
+    "skillDesc": "携带者造成风超限伤害时，自身风属性伤害提高10%，持续12秒。",
+    "maxSkillDesc": "携带者造成风超限伤害时，自身风属性伤害提高20%，持续12秒。",
+    "relatedHero": "",
+    "portraitIcon": ""
+  }
+}

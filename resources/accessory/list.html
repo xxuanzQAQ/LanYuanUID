@@ -1,0 +1,26 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/accessory/list.css" />{% endblock %}
+{% block main %}
+<div class="head">
+    <div class="title">装备图鉴 <span class="label">共{{ accessories|length }}件</span></div>
+</div>
+<div class="nav">
+    <div class="item">发送 <mark>{{ PREFIX }}装备名图鉴</mark> 查看装备详情</div>
+    <div class="item">发送 <mark>{{ PREFIX }}套装图鉴</mark> 查看套装效果</div>
+</div>
+<div class="main">
+<div class="yo-catalog-grid">
+    {% for accessory in accessories %}
+    <div class="yo-catalog-card yo-catalog-card--accessory rarity-{{ accessory.rarityClass }}">
+        <div class="yo-catalog-media">
+            <img src="{{ UI }}/{{ accessory.image }}" alt="{{ accessory.name }}">
+        </div>
+        <div class="rarity">
+            <img src="{{ RES }}/common/rarity/rarity-{{ accessory.rarityClass }}.png">
+        </div>
+        <div class="yo-catalog-name text">{{ accessory.name }}</div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

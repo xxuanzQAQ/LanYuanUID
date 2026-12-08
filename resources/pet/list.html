@@ -1,0 +1,29 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/pet/list.css" />{% endblock %}
+{% block main %}
+<div class="head">
+    <div class="title">奇波图鉴 <span class="label">共{{ pets|length }}个</span></div>
+</div>
+<div class="nav">
+    <div class="item">发送 <mark>{{ PREFIX }}菜鸡图鉴</mark> 查看奇波图鉴</div>
+</div>
+<div class="main">
+<div class="yo-catalog-grid">
+    {% for pet in pets %}
+    <div class="yo-catalog-card yo-catalog-card--pet"
+        style="--yo-card-accent: {{ pet.elements[0].elementColor if pet.elements else '#94a3b8' }};">
+        <div class="yo-catalog-media">
+            <img src="{{ UI }}/{{ pet.petIcon }}" alt="{{ pet.name }}">
+            {% if pet.tagData and pet.tagData.battle %}
+            <img class="yo-catalog-tag" src="{{ UI }}/{{ pet.tagData.battle }}" alt="">
+            {% endif %}
+            {% if pet.stage %}<div class="yo-catalog-stage">{{ pet.stage }}</div>{% endif %}
+        </div>
+        <div class="yo-catalog-name">
+            <span class="yo-catalog-name-fit">{{ pet.name }}</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

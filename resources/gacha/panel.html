@@ -1,0 +1,120 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/gacha/card.css" /><link rel="stylesheet" type="text/css" href="{{ RES }}/gacha/panel.css" />{% endblock %}
+{% block main %}
+<div class="gacha-page panel-page">
+    <header class="pbar">
+        <div class="pbar-left">
+            <img class="pbar-logo" src="{{ AP }}/ui/logo.png" alt="" />
+            <div class="pbar-title">
+                <b>✦ 角色面板</b>
+                <span>普罗米利亚 · 星临档案</span>
+            </div>
+        </div>
+        <div class="pbar-player">
+            <div class="pbar-row">
+                <span class="pbar-name">{{ player.name }}</span>
+                <span class="pbar-uid">UID {{ player.uid }}</span>
+            </div>
+            <div class="pbar-sub">冒险等级 Lv.{{ player.level }}{% if updated %} · {{ updated }}{% endif %}</div>
+        </div>
+    </header>
+
+    <section class="phero">
+        <div class="phero-art">
+            {% if panel.portrait %}<img src="{{ UI }}/{{ panel.portrait }}" alt="" />{% else %}<span class="fb">{{ panel.name[:1] }}</span>{% endif %}
+        </div>
+        <div class="phero-info">
+            <div class="phero-head">
+                <div class="phero-en">✦ {{ panel.en }}</div>
+                {% if panel.level %}<div class="phero-lv"><i>LV.</i>{{ panel.level }}</div>{% endif %}
+            </div>
+            <div class="phero-name">{{ panel.name }}<span class="phero-stars">{{ panel.starsText }}</span></div>
+            <div class="phero-tags">
+                {% for e in panel.elements %}{% if e.name %}<span class="ptag">{% if e.icon %}<img src="{{ e.icon }}" alt="" />{% endif %}{{ e.name }}</span>{% endif %}{% endfor %}
+                {% if panel.profession %}<span class="ptag prof">{% if panel.professionIcon %}<img src="{{ panel.professionIcon }}" alt="" />{% endif %}{{ panel.profession }}</span>{% endif %}
+                {% if panel.weapon %}<span class="ptag plain">{{ panel.weapon }}</span>{% endif %}
+                {% if panel.group %}<span class="ptag plain">{{ panel.group }}</span>{% endif %}
+            </div>
+            {% if panel.skills %}
+            <div class="pskills">
+                {% for s in panel.skills %}
+                <div class="pskill">
+                    <div class="pskill-icon">{% if s.icon %}<img src="{{ UI }}/{{ s.icon }}" alt="" />{% endif %}</div>
+                    <div class="pskill-meta"><span>{{ s.label }} <b>Lv.{{ s.level }}</b></span><i style="width: {{ s.width }}%"></i></div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="pstats">
+                {% for st in panel.stats %}
+                <div class="pstat{% if loop.first %} lead{% endif %}"><span>{{ st.name }}</span><b>{{ st.text }}</b></div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="pgear">
+        <div class="pgear-h">
+            <b>✦ 灵子共鸣与星轨装备</b>
+            <span class="en">SPIRIT &amp; ARMAMENT</span>
+            <span class="pgear-count"><i class="dot gold"></i>灵子 {{ panel.spiritCount }}/1 · 装备 {{ panel.equipCount }}/5</span>
+        </div>
+        <div class="pgear-grid">
+            {% if panel.spirit %}
+            <div class="gcard spirit r{{ panel.spirit.rarityClass }}">
+                <div class="gcard-top">
+                    <span class="slot gold">✦ 灵子</span>
+                    {% if panel.spirit.profession %}<span class="slot prof">{{ panel.spirit.profession }}</span>{% endif %}
+                    {% if panel.spirit.image %}<img class="gcard-img" src="{{ UI }}/{{ panel.spirit.image }}" alt="" />{% endif %}
+                </div>
+                <div class="gcard-name">{{ panel.spirit.name }}</div>
+                <div class="gcard-sub">
+                    <span class="refine">谐振{{ panel.spirit.refine }}</span>
+                    <span class="lvrange">{{ panel.spirit.levelText }}</span>
+                    <span class="gstars">{{ panel.spirit.starsText }}</span>
+                </div>
+                {% if panel.spirit.attrs %}
+                <div class="gattrs">
+                    {% for a in panel.spirit.attrs %}<div class="gattr"><span>{{ a.name }}</span><b>{{ a.text }}</b></div>{% endfor %}
+                </div>
+                {% endif %}
+                {% if panel.spirit.skillDesc %}<div class="gskill">{{ panel.spirit.skillDesc }}</div>{% endif %}
+            </div>
+            {% endif %}
+            {% for eq in panel.equips %}
+            {% if eq.empty %}
+            <div class="gcard equip empty">
+                <div class="gcard-top"><span class="slot">{{ eq.slot }}</span></div>
+                <div class="empty-note">未装备</div>
+            </div>
+            {% else %}
+            <div class="gcard equip r{{ eq.rarityClass }}">
+                <div class="gcard-top">
+                    <span class="slot">{{ eq.slot }}</span>
+                    {% if eq.suitName %}<span class="slot suit">{{ eq.suitName }}</span>{% endif %}
+                    {% if eq.image %}<img class="gcard-img" src="{{ UI }}/{{ eq.image }}" alt="" />{% endif %}
+                </div>
+                <div class="gcard-name">{{ eq.name }}</div>
+                <div class="gcard-sub">
+                    <span class="gstars">{{ eq.starsText }}</span>
+                    <span class="enhance">{{ eq.enhanceText }}</span>
+                </div>
+                {% for m in eq.mains %}<div class="gmain"><span>{{ m.name }}</span><b>{{ m.text }}</b></div>{% endfor %}
+                {% for s in eq.subs %}<div class="gsub"><span>✦ {{ s.name }}</span><b>{{ s.text }}</b></div>{% endfor %}
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        {% for suit in panel.suits %}
+        <div class="psuit">
+            <div class="psuit-h"><b>◆ {{ suit.name }}</b><span class="en">套装共鸣</span><span class="psuit-status{% if suit.active %} on{% endif %}">{{ suit.status }}</span></div>
+            {% if suit.effect2 %}<div class="psuit-row"><span class="piece">2件</span><span>{{ suit.effect2 }}</span></div>{% endif %}
+            {% if suit.effect4 %}<div class="psuit-row"><span class="piece">4件</span><span>{{ suit.effect4 }}</span></div>{% endif %}
+        </div>
+        {% endfor %}
+    </section>
+
+    <footer class="pfoot">LanYuanUID · 立绘与图标来自蓝色星原官网 / BWIKI · 角色数据来自官方 Gate</footer>
+</div>
+{% endblock %}

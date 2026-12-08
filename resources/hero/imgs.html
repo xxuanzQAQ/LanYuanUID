@@ -1,0 +1,18 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/hero/imgs.css" />{% endblock %}
+{% block main %}
+<div class="head">{{ hero_name }}图片列表 <span class="label">共{{ hero_imgs|length }}张</span></div>
+<div class="nav">
+    <div class="item">发送 <mark>{{ PREFIX }}{{ hero_name }}图片1</mark> 获取一张角色图片</div>
+    <div class="item">发送 <mark>{{ PREFIX }}上传{{ hero_name }}图片</mark>(引用图片) 上传图片(支持批量)</div>
+    <div class="item">发送 <mark>{{ PREFIX }}删除{{ hero_name }}图片1</mark> 删除对应编号图片</div>
+</div>
+<div class="main hero-imgs">
+    {% for img in hero_imgs %}
+    <div class="hero-img">
+        <img src="{{ img }}" alt="图片加载失败" />
+        <div class="hero-text">{{ loop.index }}</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

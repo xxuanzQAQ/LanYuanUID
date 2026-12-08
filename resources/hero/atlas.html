@@ -1,0 +1,92 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/hero/atlas.css" />{% endblock %}
+{% block main %}
+<div class="hero-atlas">
+    <div class="yo-atlas-head hero-head">
+        <div class="yo-atlas-portrait hero-portrait">
+            <div class="hero-portrait-inner">
+                <img class="hero-portrait-img" src="{{ UI }}/{{ hero.portraitIcon }}"
+                    onerror="this.onerror=null; this.src='{{ UI }}/{{ hero.headIcon }}';">
+            </div>
+        </div>
+        <div class="hero-base">
+            <div class="hero-identity">
+                <div class="hero-name-stack">
+                    {% if hero.groupData and hero.groupData.icon|length > 2 %}
+                    <img class="hero-group-img" src="{{ UI }}/{{ hero.groupData.icon[2] }}" alt="{{ hero.groupData.name }}">
+                    {% endif %}
+                    <div class="hero-name-block">
+                        {% if hero.englishName %}<div class="hero-english-name">{{ hero.englishName }}</div>{% endif %}
+                        <div class="hero-name">{{ hero.name }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-badges">
+                {% if hero.elementData.petElem %}
+                <img class="hero-element-img" src="{{ UI }}/{{ hero.elementData.petElem }}" alt="{{ hero.element }}">
+                {% endif %}
+                <img class="hero-rarity-img" src="{{ RES }}/common/rarity/rarity-{{ hero.rarityClass or 3 }}.png" alt="{{ hero.rarity }}">
+                {% if hero.professionData and hero.professionData.icon %}
+                <img class="hero-profession-img" src="{{ UI }}/{{ hero.professionData.icon[0] }}"
+                    style="background-color:{{ hero.elementData.elementColor }};" alt="{{ hero.profession }}">
+                {% endif %}
+            </div>
+            <table class="hero-meta">
+                <tr>
+                    {% if hero.element %}<th>元素</th><td>{{ hero.element }}</td>{% endif %}
+                    {% if hero.profession %}<th>职业</th><td>{{ hero.profession }}</td>{% endif %}
+                </tr>
+                <tr>
+                    {% if hero.group %}<th>阵营</th><td>{{ hero.group }}</td>{% endif %}
+                    {% if hero.race %}<th>种族</th><td>{{ hero.race }}</td>{% endif %}
+                </tr>
+                <tr>
+                    {% if hero.birthday %}<th>生日</th><td>{{ hero.birthday }}</td>{% endif %}
+                    {% if hero.weapon %}<th>武器</th><td>{{ hero.weapon }}</td>{% endif %}
+                </tr>
+            </table>
+            {% if hero.desc %}<div class="hero-desc">{{ hero.desc }}</div>{% endif %}
+        </div>
+    </div>
+    {% if hero.intro and show_intro %}
+    <div class="hero-profile main">
+        <div class="hero-profile-text">{{ hero.intro }}</div>
+    </div>
+    {% endif %}
+    {% if 'nickname' in types %}
+    <div class="hero-nickname main">
+        {% if nicknames %}{{ nicknames|join('、') }}
+        {% else %}<div>当前角色没有别名，请<mark>{{ PREFIX }}设置{{ hero.name }}别名</mark></div>{% endif %}
+    </div>
+    {% endif %}
+    {% if 'voice' in types %}
+    <div class="hero-words main">
+        {% for voice in hero.voices %}
+        <div class="hero-word">
+            <div>【{{ voice.name }}】</div>
+            <div>{{ voice.text }}</div>
+        </div>
+        {% else %}
+        <div class="hero-word">暂时还没有收录{{ hero.name }}的语音。</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% if 'skill' in types and hero.skills %}
+    {% for skill in hero.skills %}
+    <div class="hero-skills main">
+        {% include "hero/hero-skill.html" %}
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% if 'talent' in types and hero.talents %}
+    <div class="hero-talents main">
+        {% for talent in hero.talents %}
+        <div class="hero-talent-level">{{ loop.index }}</div>
+        <div class="hero-talent-item">
+            {% include "hero/hero-talent.html" %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

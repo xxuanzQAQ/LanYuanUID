@@ -1,0 +1,41 @@
+/* 奇波列表：名字单行显示，过长时缩小字号 */
+
+.yo-catalog-card--pet {
+  container-type: inline-size;
+}
+
+.yo-catalog-card--pet .yo-catalog-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 2px 4px 3px;
+  font-size: clamp(11px, 12cqi, 13px);
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  color: #fff;
+  text-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.75),
+    0 0 6px rgba(15, 23, 42, 0.45);
+  background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.22) 100%);
+  pointer-events: none;
+}
+
+.yo-catalog-card--pet .yo-catalog-name {
+  padding: 6px 3px 5px;
+  line-height: 1.1;
+  overflow: hidden;
+}
+
+.yo-catalog-card--pet .yo-catalog-name-fit {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: clamp(14px, 17cqi, 20px);
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--yo-text);
+}

@@ -1,0 +1,41 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/help/index.css" />{% endblock %}
+{% block main %}
+<div class="help-page">
+    <header class="help-hero">
+        <span class="help-hero-bar" aria-hidden="true"></span>
+        <h1 class="help-title">蓝原图鉴帮助</h1>
+    </header>
+
+    <section class="help-body">
+        {% for group_name, items in groups %}
+        <article class="help-group">
+            <div class="help-group-head">
+                <span class="help-group-ornament" aria-hidden="true"></span>
+                <span class="help-group-title">{{ group_name }}</span>
+            </div>
+            <div class="help-grid">
+                {% for cmd, desc, icon in items %}
+                <div class="help-item">
+                    <div class="help-item-icon">
+                        {% if icon %}<img src="{{ UI }}/{{ icon }}" alt="" />{% endif %}
+                    </div>
+                    <div class="help-item-text">
+                        <div class="help-item-cmd">
+                            <span class="help-pfx">{{ PREFIX }}</span>{{ cmd }}
+                        </div>
+                        <div class="help-item-desc">{{ desc }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+
+    <footer class="help-footer">
+        {% if LOGO %}<img class="help-footer-logo" src="{{ LOGO }}" alt="" />{% endif %}
+        <span class="help-footer-name">LanYuanUID · 数据源 BWIKI</span>
+    </footer>
+</div>
+{% endblock %}

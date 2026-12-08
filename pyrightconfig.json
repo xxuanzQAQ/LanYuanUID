@@ -1,0 +1,7 @@
+{
+  "typeCheckingMode": "basic",
+  "extraPaths": ["../../../", "../../../gsuid_core"],
+  "pythonVersion": "3.11",
+  "include": ["LanYuanUID"],
+  "exclude": ["**/__pycache__"]
+}

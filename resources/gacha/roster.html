@@ -1,0 +1,160 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/gacha/card.css" />{% endblock %}
+{% block main %}
+<div class="gacha-page">
+    <header class="gb">
+        {% if banner.splash %}<div class="gb-art" style="background-image: url('{{ banner.splash }}')"></div>{% endif %}
+        <div class="gb-veil"></div>
+        {% if banner.emblem %}<div class="gb-crest" style="background-image: url('{{ banner.emblem }}')"></div>{% endif %}
+        <div class="gb-inner">
+            <div class="gb-top">
+                <img class="gb-logo" src="{{ AP }}/ui/logo.png" alt="" />
+                <div class="gb-badge">{{ badge }}</div>
+            </div>
+            <div class="gb-title">
+                <h1>角色数据</h1>
+                <span class="en">Characters</span>
+                <span class="rule"></span>
+            </div>
+            <div class="gb-id">
+                <span class="gb-name">{{ player.name }}</span>
+                <span class="gb-lv">Lv.{{ player.level }}</span>
+                <span class="gb-uid">UID {{ player.uid }} · 区服 {{ player.zone }} · {{ subtitle }}</span>
+            </div>
+        </div>
+    </header>
+
+    {% if hero %}
+    <section class="gstats">
+        <div class="gs gs-gold">
+            <span class="gs-label">星级</span>
+            <span class="gs-val gold">{{ hero.stars }}<i>星</i></span>
+        </div>
+        <div class="gs">
+            <span class="gs-label">属性</span>
+            <span class="gs-val" style="font-size: 24px; line-height: 1.35;">{% for e in hero.elements %}{{ e.name }}{% if not loop.last %} · {% endif %}{% endfor %}{% if not hero.elements %}—{% endif %}</span>
+        </div>
+        <div class="gs gs-violet">
+            <span class="gs-label">职业</span>
+            <span class="gs-val" style="font-size: 24px; line-height: 1.35;">{{ hero.profession or "—" }}</span>
+        </div>
+        <div class="gs">
+            <span class="gs-label">属性条目</span>
+            <span class="gs-val">{{ hero.attrTotal }}<i>项</i></span>
+        </div>
+    </section>
+
+    <section class="gsec">
+        <div class="gsec-h"><span class="tick gold"></span><b>{{ hero.name }}</b><span class="en">Detail</span>{% if hero.official.slug %}<span class="extra">官网立绘</span>{% endif %}</div>
+        <div class="gsec-body">
+            <div class="hd">
+                <div class="hd-art">
+                    {% if hero.official.emblem %}<div class="hd-crest" style="background-image: url('{{ hero.official.emblem }}')"></div>{% endif %}
+                    {% if hero.art %}<img src="{{ UI }}/{{ hero.art }}" alt="" />{% else %}<span class="fb">{{ hero.initial }}</span>{% endif %}
+                </div>
+                <div class="hd-info">
+                    <div class="hd-title">
+                        {% if hero.official.avatar %}<img class="hd-avatar" src="{{ hero.official.avatar }}" alt="" />{% endif %}
+                        <div>
+                            <div class="hd-name">{{ hero.name }}</div>
+                            <div class="hd-stars">{{ hero.starsText }}</div>
+                        </div>
+                    </div>
+                    <div class="hd-tags">
+                        {% for e in hero.elements %}
+                        {% if e.icon %}<span class="tag"><img src="{{ e.icon }}" alt="" />{{ e.name }}</span>{% endif %}
+                        {% endfor %}
+                        {% if hero.profession %}
+                        <span class="tag">{% if hero.professionIcon %}<img src="{{ hero.professionIcon }}" alt="" />{% endif %}{{ hero.profession }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="hd-sub">
+                        {% if hero.group %}{{ hero.group }}{% endif %}
+                        {% if hero.weapon %} · {{ hero.weapon }}{% endif %}
+                        {% if hero.race %} · {{ hero.race }}{% endif %}
+                    </div>
+                    {% if hero.attrs %}
+                    <div class="hd-attrs">
+                        {% for a in hero.attrs %}
+                        <div class="attr"><span>{{ a.name }}</span><b>{{ a.value }}</b></div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty">这个角色还没有属性数据喵～</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+    {% else %}
+    <section class="gstats">
+        <div class="gs">
+            <span class="gs-label">角色数</span>
+            <span class="gs-val">{{ counts.heroes }}<i>名</i></span>
+        </div>
+        <div class="gs gs-gold">
+            <span class="gs-label">五星</span>
+            <span class="gs-val gold">{{ counts.star5 }}<i>名</i></span>
+        </div>
+        <div class="gs gs-violet">
+            <span class="gs-label">四星</span>
+            <span class="gs-val violet">{{ counts.star4 }}<i>名</i></span>
+        </div>
+        <div class="gs">
+            <span class="gs-label">奇波 / 图鉴</span>
+            <span class="gs-val">{{ counts.pets }}<i>/ {{ counts.handbook }}</i></span>
+        </div>
+    </section>
+
+    {% for group in groups %}
+    <section class="gsec">
+        <div class="gsec-h">
+            <span class="tick {% if group.stars >= 5 %}gold{% elif group.stars == 4 %}violet{% endif %}"></span>
+            <b>{{ group.title }}</b>
+            <span class="en">{% if group.stars >= 5 %}Legendary{% elif group.stars == 4 %}Rare{% else %}Common{% endif %}</span>
+        </div>
+        <div class="gsec-body">
+            <div class="hgrid">
+                {% for c in group.heroes %}
+                <div class="hcell r{{ c.rarityClass }}">
+                    <div class="hcell-art">
+                        {% if c.bust or c.art %}<img src="{{ UI }}/{{ c.bust or c.art }}" alt="" />{% else %}<span class="fb">{{ c.initial }}</span>{% endif %}
+                    </div>
+                    {% if c.elements and c.elements[0].icon %}<div class="hcell-elem"><img src="{{ c.elements[0].icon }}" alt="" /></div>{% endif %}
+                    <div class="hcell-foot">
+                        <span class="hcell-name">{{ c.name }}</span>
+                        <span class="hcell-stars">{{ c.starsText }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endfor %}
+
+    {% if pools %}
+    <section class="gsec">
+        <div class="gsec-h"><span class="tick"></span><b>卡池水位</b><span class="en">Pity</span></div>
+        <div class="gsec-body">
+            {% for p in pools %}
+            <div class="prow">
+                <div class="prow-name">{{ p.name }}</div>
+                <div class="prow-bar"><i style="width: {{ [p.pity, 100]|min }}%"></i></div>
+                <div class="prow-nums">
+                    <b>{{ p.drawCount }}</b>抽
+                    {% if p.upCount %}<span class="chip gold">已出 UP {{ p.upCount }}</span>{% endif %}
+                    {% if p.pity %}<span class="chip plain">已垫 {{ p.pity }}</span>{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    {% endif %}
+
+    <footer class="gfoot">
+        <span class="left"><img class="ft-logo" src="{{ AP }}/ui/logo.png" alt="" />LanYuanUID · 立绘与图标来自蓝色星原官网 · 角色数据来自官方 Gate</span>
+        <span>{{ updated }}</span>
+    </footer>
+</div>
+{% endblock %}

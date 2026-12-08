@@ -1,0 +1,999 @@
+/* 抽卡记录 / 角色数据 · 官网立绘 + 深色玻璃（排版参考鸣潮抽卡卡） */
+
+@font-face {
+  font-family: "GachaNum";
+  src: url("{{ RES }}/common/font/number01.ttf");
+}
+
+.gacha-page {
+  --bg0: #080d1a;
+  --bg1: #101a2e;
+  --ink: #eef4ff;
+  --muted: rgba(208, 222, 244, 0.6);
+  --faint: rgba(208, 222, 244, 0.38);
+  --gold: #f4d79a;
+  --gold-deep: #c79a3f;
+  --violet: #b3a6f5;
+  --cyan: #8ed4ea;
+  --line: rgba(160, 190, 235, 0.16);
+  --line-soft: rgba(160, 190, 235, 0.09);
+  --glass: linear-gradient(165deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.028));
+  --radius: 18px;
+  width: 830px;
+  padding: 18px 18px 14px;
+  color: var(--ink);
+  font-family: text01, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(86, 126, 190, 0.28), transparent 62%),
+    radial-gradient(90% 50% at 100% 100%, rgba(150, 120, 210, 0.18), transparent 58%),
+    linear-gradient(180deg, var(--bg1) 0%, var(--bg0) 42%, #060a13 100%);
+}
+
+.gacha-page * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── 顶部场景立绘横幅 ── */
+.gb {
+  position: relative;
+  height: 244px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(190, 214, 246, 0.2);
+  box-shadow: 0 16px 40px rgba(2, 6, 16, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.gb-art {
+  position: absolute;
+  inset: 0;
+  background-color: #16223b;
+  background-position: center 20%;
+  background-size: cover;
+  transform: scale(1.02);
+}
+
+.gb-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 12, 24, 0.42) 0%, rgba(8, 12, 24, 0.04) 40%, rgba(8, 12, 24, 0.82) 100%),
+    linear-gradient(95deg, rgba(8, 12, 24, 0.78) 0%, rgba(8, 12, 24, 0.12) 52%, rgba(8, 12, 24, 0.55) 100%);
+}
+
+.gb-crest {
+  position: absolute;
+  right: -34px;
+  top: -22px;
+  width: 268px;
+  height: 268px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.16;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4));
+}
+
+.gb-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 14px;
+}
+
+.gb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gb-logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+.gb-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 215, 154, 0.45);
+  background: rgba(12, 18, 32, 0.5);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+.gb-title {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.gb-title h1 {
+  font-family: title01, "PingFang SC", sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+}
+
+.gb-title .en {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: rgba(232, 240, 255, 0.55);
+  text-transform: uppercase;
+}
+
+.gb-title .rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(244, 215, 154, 0.6), transparent);
+}
+
+.gb-id {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(10, 16, 30, 0.55);
+  border: 1px solid rgba(190, 214, 246, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+.gb-name {
+  font-family: title01, "PingFang SC", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.gb-lv {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f6e3b6, #d7ac55);
+  color: #4a3208;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gb-uid {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+}
+
+/* ── 数据胶囊 ── */
+.gstats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gs {
+  position: relative;
+  padding: 11px 14px 12px;
+  border-radius: 14px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 22px rgba(2, 6, 16, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.gs::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+}
+
+.gs.gs-gold::before {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.gs.gs-violet::before {
+  background: linear-gradient(90deg, var(--violet), transparent);
+}
+
+.gs-label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.6px;
+}
+
+.gs-val {
+  display: block;
+  margin-top: 3px;
+  font-family: GachaNum, "PingFang SC", sans-serif;
+  font-size: 32px;
+  line-height: 1.05;
+  color: #f7fbff;
+  letter-spacing: 0.5px;
+}
+
+.gs-val i {
+  margin-left: 4px;
+  font-family: text01, sans-serif;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.gs-val.gold {
+  color: var(--gold);
+}
+
+.gs-val.violet {
+  color: var(--violet);
+}
+
+/* ── 区块 ── */
+.gsec {
+  margin-top: 16px;
+}
+
+.gsec-h {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 2px 8px;
+}
+
+.gsec-h .tick {
+  width: 4px;
+  height: 15px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--cyan), rgba(142, 212, 234, 0.15));
+}
+
+.gsec-h .tick.gold {
+  background: linear-gradient(180deg, var(--gold), rgba(244, 215, 154, 0.15));
+}
+
+.gsec-h .tick.violet {
+  background: linear-gradient(180deg, var(--violet), rgba(179, 166, 245, 0.15));
+}
+
+.gsec-h b {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.gsec-h .en {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+.gsec-h .extra {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gsec-body {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ── 卡池行 ── */
+.prow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.prow:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.prow-name {
+  width: 168px;
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e8f0ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prow-bar {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.prow-bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(244, 215, 154, 0.9), rgba(199, 154, 63, 0.55));
+}
+
+.prow-nums {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.prow-nums b {
+  font-family: GachaNum, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #f4f9ff;
+}
+
+.chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.chip.gold {
+  background: rgba(244, 215, 154, 0.16);
+  color: var(--gold);
+}
+
+.chip.violet {
+  background: rgba(179, 166, 245, 0.16);
+  color: var(--violet);
+}
+
+.chip.plain {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--muted);
+}
+
+/* ── 五星墙 ── */
+.ggrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.gcard {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(244, 215, 154, 0.42);
+  background:
+    radial-gradient(80% 60% at 50% 26%, rgba(246, 214, 137, 0.24), transparent 68%),
+    linear-gradient(180deg, #1b2438 0%, #0e1524 100%);
+  box-shadow: 0 10px 24px rgba(2, 6, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.gcard-art {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gcard-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: scale(1.04);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+.gcard-art .fb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 30px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gcard-pity {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: rgba(6, 10, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: GachaNum, sans-serif;
+  font-size: 15px;
+  color: #f1f7ff;
+}
+
+.gcard-pity i {
+  font-family: text01, sans-serif;
+  font-style: normal;
+  font-size: 10px;
+  color: var(--faint);
+}
+
+.gcard-pity.cool {
+  color: #9de6b7;
+}
+
+.gcard-pity.warm {
+  color: #ffd78a;
+}
+
+.gcard-pity.hot {
+  color: #ff9c8a;
+}
+
+.gcard-new {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  padding: 2px 7px 2px 9px;
+  border-radius: 8px 0 0 8px;
+  background: linear-gradient(135deg, #f6e3b6, #d7ac55);
+  color: #4a3208;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.gcard-elem {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.gcard-elem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gcard-foot {
+  padding: 6px 8px 7px;
+  background: linear-gradient(180deg, rgba(6, 10, 20, 0.2), rgba(6, 10, 20, 0.8));
+  border-top: 1px solid rgba(244, 215, 154, 0.22);
+  text-align: center;
+}
+
+.gcard-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fdf6e6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gcard-meta {
+  display: block;
+  margin-top: 1px;
+  font-size: 10px;
+  color: rgba(240, 226, 198, 0.5);
+}
+
+/* ── 最近抽卡 ── */
+.rrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.rrow:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.rrow-time {
+  width: 118px;
+  flex: none;
+}
+
+.rrow-time b {
+  display: block;
+  font-family: GachaNum, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #e9f1ff;
+  letter-spacing: 0.3px;
+}
+
+.rrow-time span {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rrow-drops {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: flex-start;
+}
+
+.drop {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+}
+
+.drop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.drop .drop-fb {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.drop .drop-new {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0 3px;
+  border-radius: 4px 0 0 0;
+  background: rgba(246, 227, 182, 0.92);
+  color: #4a3208;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 12px;
+}
+
+.drop.r3,
+.drop.r4,
+.drop.r2 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.drop.r4 {
+  border-color: rgba(179, 166, 245, 0.55);
+  box-shadow: 0 0 10px rgba(150, 128, 235, 0.35);
+}
+
+.drop.r5,
+.drop-gold {
+  border-color: rgba(244, 215, 154, 0.75);
+  box-shadow: 0 0 12px rgba(233, 187, 96, 0.45);
+}
+
+/* ── 页脚 ── */
+.gfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 10px 4px 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  color: rgba(208, 222, 244, 0.42);
+}
+
+.gfoot .left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gfoot .ft-logo {
+  width: 26px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.7;
+}
+
+/* ── 角色墙 ── */
+.hgrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+}
+
+.hcell {
+  position: relative;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(90% 60% at 50% 22%, rgba(142, 212, 234, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(28, 40, 62, 0.9), rgba(12, 18, 32, 0.95));
+  box-shadow: 0 8px 18px rgba(2, 6, 16, 0.4);
+}
+
+.hcell.r4 {
+  border-color: rgba(179, 166, 245, 0.4);
+  background:
+    radial-gradient(90% 60% at 50% 22%, rgba(179, 166, 245, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(32, 34, 62, 0.92), rgba(12, 16, 32, 0.96));
+}
+
+.hcell.r5 {
+  border-color: rgba(244, 215, 154, 0.5);
+  background:
+    radial-gradient(90% 60% at 50% 22%, rgba(244, 215, 154, 0.26), transparent 70%),
+    linear-gradient(180deg, rgba(44, 38, 36, 0.92), rgba(14, 16, 26, 0.96));
+}
+
+.hcell-art {
+  height: 104px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hcell-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.hcell-art .fb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.hcell-elem {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hcell-elem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hcell-foot {
+  padding: 5px 4px 6px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(6, 10, 20, 0.15), rgba(6, 10, 20, 0.72));
+}
+
+.hcell-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f2f7ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hcell-stars {
+  display: block;
+  margin-top: 1px;
+  font-size: 9px;
+  letter-spacing: -0.5px;
+  color: rgba(208, 222, 244, 0.5);
+}
+
+.hcell.r4 .hcell-stars {
+  color: rgba(179, 166, 245, 0.85);
+}
+
+.hcell.r5 .hcell-stars {
+  color: var(--gold);
+}
+
+/* ── 单角色详情 ── */
+.hd {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.hd-art {
+  position: relative;
+  width: 236px;
+  flex: none;
+  height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(244, 215, 154, 0.32);
+  background:
+    radial-gradient(70% 50% at 50% 30%, rgba(244, 215, 154, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(28, 34, 54, 0.9), rgba(9, 13, 24, 0.95));
+}
+
+.hd-art img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  transform: scale(1.02);
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5));
+}
+
+.hd-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hd-crest {
+  position: absolute;
+  left: -18px;
+  bottom: -26px;
+  width: 190px;
+  height: 190px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.14;
+}
+
+.hd-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hd-avatar {
+  width: 62px;
+  height: 62px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+.hd-name {
+  font-family: title01, "PingFang SC", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.hd-stars {
+  margin-top: 3px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.hd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: #dce7fb;
+}
+
+.tag img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.hd-sub {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.hd-attrs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px 10px;
+  margin-top: 12px;
+}
+
+.attr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--line-soft);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.attr b {
+  font-family: GachaNum, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #eaf2ff;
+}
+
+.empty {
+  padding: 22px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── 排行 ── */
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.rank-row:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.rank-no {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--line);
+  font-family: GachaNum, sans-serif;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dbe6f8;
+}
+
+.rank-row.top1 .rank-no {
+  background: linear-gradient(135deg, #ffe9a8, #e0b53d);
+  border-color: rgba(255, 233, 168, 0.7);
+  color: #4a3208;
+}
+
+.rank-row.top2 .rank-no {
+  background: linear-gradient(135deg, #eef2f7, #c2cedd);
+  color: #3c4a5e;
+}
+
+.rank-row.top3 .rank-no {
+  background: linear-gradient(135deg, #f6d9c0, #d79a6a);
+  color: #5a3410;
+}
+
+.rank-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #eef4ff;
+}
+
+.rank-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.rank-num {
+  font-family: GachaNum, sans-serif;
+  font-size: 20px;
+  color: var(--gold);
+  min-width: 66px;
+  text-align: right;
+}
+
+.rank-feel {
+  width: 54px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rank-feel.eu {
+  color: var(--gold);
+}
+
+.rank-feel.normal {
+  color: var(--muted);
+}
+
+.rank-feel.non {
+  color: var(--violet);
+}
+
+/* ── 收尾：抽卡卡不要图鉴的浅色底与版权行 ── */
+html {
+  background: #060a13;
+}
+
+body {
+  height: auto;
+  min-height: 0;
+  padding-bottom: 0;
+  background: transparent;
+}
+
+.background {
+  display: none;
+}
+
+.copyright {
+  display: none;
+}

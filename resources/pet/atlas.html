@@ -1,0 +1,68 @@
+{% extends "common/layout.html" %}
+{% block css %}<link rel="stylesheet" type="text/css" href="{{ RES }}/pet/atlas.css" />{% endblock %}
+{% block main %}
+<div class="pet-atlas">
+    <div class="pet-img">
+        <img class="pet-main-img" src="{{ UI }}/{{ pet.petIcon }}" alt="{{ pet.name }}"
+            onerror="this.onerror=null; this.src='{{ RES }}/common/hero/icon.png'">
+    </div>
+    <div class="pet-info">
+        <div class="pet-name">{{ pet.name }}</div>
+        <div class="pet-base">
+            <span style="padding-right:12px;color:#555;font-family:number01"><i>No.{{ pet.id }}</i></span>
+            {% for item in pet.elements %}
+            {% if item.petElem %}<img height="46" src="{{ UI }}/{{ item.petElem }}">{% endif %}
+            {% endfor %}
+            {% if pet.tagData %}
+            <div class="pet-battle-tag">
+                <img height="28" src="{{ UI }}/{{ pet.tagData.battle }}" alt="">{{ pet.tagData.title }}
+            </div>
+            {% endif %}
+        </div>
+        <div class="pet-base-skills">
+            <div class="pet-base-skills-title">特性</div>
+            <div class="pet-base-skills-list">
+                {% for trait in pet.traits %}
+                <div class="pet-base-skill">{{ trait.name }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="pet-box">
+            <div class="pet-tab">
+                <div>{{ pet.race|join('·') }}</div>
+                <div class="line"></div>
+                <div>{{ pet.stage }}</div>
+                <div class="line"></div>
+                <div>{{ pet.height }} <span class="pet-size">{{ pet.sizeType }}</span></div>
+            </div>
+            <div class="pet-desc">{{ pet.desc }}</div>
+        </div>
+    </div>
+</div>
+
+{% if pet.fixedSkill %}
+{% with skill = pet.fixedSkill %}{% include "pet/pet-skill.html" %}{% endwith %}
+{% endif %}
+{% for skill in pet.skills %}
+{% include "pet/pet-skill.html" %}
+{% endfor %}
+{% if pet.breakSkill %}
+{% with skill = pet.breakSkill %}{% include "pet/pet-skill.html" %}{% endwith %}
+{% endif %}
+
+{% if pet.evolution|length > 1 %}
+<div class="main">
+    <div class="evolution-title">{{ pet.evolutionName or '成长' }}</div>
+    <div class="evolution">
+        {% for member in pet.evolution %}
+        <div class="evolution-item">
+            <img height="120" class="evolution-pet-img" src="{{ UI }}/{{ member.petIcon }}" alt="">
+            <div class="evolution-pet-stage">{{ member.stage }}</div>
+            <div class="evolution-pet-name">{{ member.name }}</div>
+        </div>
+        {% if not loop.last %}<div class="evolution-arrow">→</div>{% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
